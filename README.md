@@ -4,6 +4,17 @@ Pràctiques del mòdul de **Cloud Computing (ASIX2)** — Marc Hernandez Domingu
 
 ## Exercicis
 
+### Pràctica 1.5 (Pt1.5) — VPC amb subxarxes públiques i privades, EC2 i S3
+
+Desplegament amb **Terraform** d'una VPC (`10.0.0.0/16`) amb **2 subxarxes
+públiques** i **2 privades** generades dinàmicament, Internet Gateway, taules de
+rutes, Security Group (HTTP, SSH, ICMP intern i egress), **instàncies EC2
+públiques i privades** `t3.micro` i un **bucket S3 condicional**.
+
+- 📄 [Documentació de la Pràctica 1.5](pt-1-5/README.md)
+- 💻 [Codi Terraform](pt-1-5/main.tf)
+- 🖼️ [Assets](pt-1-5/assets/)
+
 ### Pràctica 2.2 (Pt2.2) — VPC-03, subxarxes públiques i 2 instàncies EC2
 
 Desplegament amb **Terraform** d'una VPC `VPC-03` (`10.0.0.0/16`) a `us-east-1`, amb
