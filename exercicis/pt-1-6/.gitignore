@@ -1,0 +1,23 @@
+# Fitxers generats per Terraform que no s'han de versionar
+.terraform/
+*.tfstate
+*.tfstate.*
+crash.log
+crash.*.log
+*.tfvars
+*.tfvars.json
+override.tf
+override.tf.json
+*_override.tf
+*_override.tf.json
+
+# Pla de Terraform
+tfplan
+*.tfplan
+
+# Claus SSH (privades i públiques generades per Terraform)
+*.pem
+*.pub
+
+# Fitxers generats localment per Terraform
+ssh_config_per_connectar.txt

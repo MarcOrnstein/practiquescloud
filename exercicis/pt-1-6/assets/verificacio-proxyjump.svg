@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="560" viewBox="0 0 1080 560" font-family="Segoe UI, Ubuntu, Helvetica, Arial, sans-serif">
+  <defs>
+    <filter id="shadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#000000" flood-opacity="0.25"/>
+    </filter>
+  </defs>
+  <rect width="1080" height="560" fill="#f5f7fb"/>
+  <text x="34" y="42" font-size="23" font-weight="700" fill="#1a237e">Verificació real: ProxyJump i accés a les instàncies privades</text>
+  <text x="34" y="66" font-size="13" fill="#546e7a">Captura de terminal · màquina local → bastió → private-1 / private-2 (i prova d'escalabilitat a private-3)</text>
+
+  <rect x="30" y="92" width="1020" height="430" rx="14" fill="#1e1e1e" filter="url(#shadow)"/>
+  <rect x="30" y="92" width="1020" height="38" rx="14" fill="#2d2d2d"/>
+  <rect x="30" y="116" width="1020" height="14" fill="#2d2d2d"/>
+  <circle cx="52" cy="111" r="6" fill="#ff5f56"/>
+  <circle cx="72" cy="111" r="6" fill="#ffbd2e"/>
+  <circle cx="92" cy="111" r="6" fill="#27c93f"/>
+  <text x="540" y="116" font-size="12" fill="#b0bec5" text-anchor="middle">marc9@local:~</text>
+
+  <g font-family="monospace" font-size="13.5">
+    <text x="52" y="158" fill="#80cbc4">$ ssh bastion 'hostname; whoami; hostname -I'</text>
+    <text x="52" y="180" fill="#eceff1">ip-10-0-1-125</text>
+    <text x="52" y="200" fill="#eceff1">ubuntu</text>
+    <text x="52" y="220" fill="#eceff1">10.0.1.125</text>
+
+    <text x="52" y="252" fill="#80cbc4">$ ssh private-1 'hostname; hostname -I'</text>
+    <text x="52" y="274" fill="#a5d6a7">ip-10-0-2-31</text>
+    <text x="52" y="294" fill="#a5d6a7">10.0.2.31</text>
+
+    <text x="52" y="326" fill="#80cbc4">$ ssh private-2 'hostname; hostname -I'</text>
+    <text x="52" y="348" fill="#a5d6a7">ip-10-0-3-190</text>
+    <text x="52" y="368" fill="#a5d6a7">10.0.3.190</text>
+
+    <text x="52" y="400" fill="#ffd54f"># Prova d'escalabilitat: terraform apply -var="private_instance_count=3"</text>
+    <text x="52" y="422" fill="#80cbc4">$ ssh private-3 'hostname; hostname -I'</text>
+    <text x="52" y="444" fill="#a5d6a7">ip-10-0-4-31</text>
+    <text x="52" y="464" fill="#a5d6a7">10.0.4.31</text>
+  </g>
+
+  <rect x="640" y="150" width="380" height="350" rx="10" fill="#111827" stroke="#374151"/>
+  <text x="660" y="176" font-size="12" font-weight="700" fill="#93c5fd">~/.ssh/config (fragment)</text>
+  <g font-family="monospace" font-size="11.5">
+    <text x="660" y="204" fill="#f472b6">Host bastion</text>
+    <text x="672" y="222" fill="#d1d5db">HostName 13.219.62.135</text>
+    <text x="672" y="240" fill="#d1d5db">IdentityFile ~/.ssh/bastion.pem</text>
+
+    <text x="660" y="272" fill="#f472b6">Host private-1</text>
+    <text x="672" y="290" fill="#d1d5db">HostName 10.0.2.31</text>
+    <text x="672" y="308" fill="#d1d5db">IdentityFile ~/.ssh/private-1.pem</text>
+    <text x="672" y="326" fill="#fbbf24">ProxyJump bastion</text>
+
+    <text x="660" y="356" fill="#f472b6">Host private-2</text>
+    <text x="672" y="374" fill="#d1d5db">HostName 10.0.3.190</text>
+    <text x="672" y="392" fill="#d1d5db">IdentityFile ~/.ssh/private-2.pem</text>
+    <text x="672" y="410" fill="#fbbf24">ProxyJump bastion</text>
+
+    <text x="660" y="440" fill="#9ca3af"># Les claus privades no viatgen</text>
+    <text x="660" y="458" fill="#9ca3af"># al bastió: el túnel és local.</text>
+    <text x="660" y="476" fill="#9ca3af"># StrictHostKeyChecking accept-new</text>
+  </g>
+</svg>

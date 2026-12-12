@@ -1,0 +1,26 @@
+===============================================================
+ VERIFICACIÓ SSH - ProxyJump a través del bastió
+ Data: 2026-12-12 12:03:42
+===============================================================
+
+$ ssh bastion 'hostname; whoami; hostname -I'
+ip-10-0-1-125
+ubuntu
+10.0.1.125 
+
+$ ssh private-1 'hostname; hostname -I; curl -s https://checkip.amazonaws.com'
+ip-10-0-2-31
+10.0.2.31 
+IP de sortida NAT: 52.21.184.205
+
+$ ssh private-2 'hostname; hostname -I; curl -s https://checkip.amazonaws.com'
+ip-10-0-3-190
+10.0.3.190 
+IP de sortida NAT: 52.21.184.205
+
+---------------------------------------------------------------
+ Prova d'escalabilitat: terraform apply -var=private_instance_count=3
+---------------------------------------------------------------
+$ ssh private-3 'hostname; hostname -I'
+ip-10-0-4-31
+10.0.4.31

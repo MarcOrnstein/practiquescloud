@@ -1,0 +1,88 @@
+===============================================================
+ EVIDÈNCIES DE VERIFICACIÓ - pt-1-6 (Terraform + AWS)
+ Data: 2026-12-12 12:03:28
+===============================================================
+
+$ terraform output
+bastion_allocation_id = "eipalloc-0bdcafd9c8636dafa"
+bastion_elastic_ip = "13.219.62.135"
+bastion_instance_id = "i-01712b9620aebb09b"
+bastion_public_ip = "13.219.62.135"
+nat_gateway_id = "nat-0d986dd5d8ea43b04"
+private_instance_ids = [
+  "i-0b61130d9b4ad2e31",
+  "i-07fd0b13dc2b1cc73",
+]
+private_instance_private_ips = [
+  "10.0.2.31",
+  "10.0.3.190",
+]
+private_subnet_cidrs = [
+  "10.0.2.0/24",
+  "10.0.3.0/24",
+]
+private_subnet_ids = [
+  "subnet-0a3cc047bdba4df90",
+  "subnet-05756bb2e22cccf44",
+]
+public_subnet_id = "subnet-0068d3715414ba75e"
+s3_bucket_name = "practiquescloud-pt16-356327733785-64a77ee2"
+s3_public_key_objects = [
+  "public-keys/bastion.pub",
+  "public-keys/private-1.pub",
+  "public-keys/private-2.pub",
+]
+ssh_config_file = "./ssh_config_per_connectar.txt"
+ssh_connection_commands = [
+  "ssh bastion",
+  "ssh private-1",
+  "ssh private-2",
+]
+vpc_id = "vpc-07a351ac33caade73"
+
+$ aws ec2 describe-instances --filters Name=tag:Module,Values=pt-1-6 ...
+----------------------------------------------------------------------------------------------------------------------------------------------------------------------
+|                                                                          DescribeInstances                                                                         |
++------------+----------------------+---------------------------------+---------------------------------+-------------+-----------------+----------------------------+
+|     AZ     |         ID           |               Key               |              Name               |  PrivateIP  |    PublicIP     |          Subnet            |
++------------+----------------------+---------------------------------+---------------------------------+-------------+-----------------+----------------------------+
+|  us-east-1b|  i-07fd0b13dc2b1cc73 |  practiquescloud-pt16-private-2 |  practiquescloud-pt16-private-2 |  10.0.3.190 |  None           |  subnet-05756bb2e22cccf44  |
+|  us-east-1a|  i-0b61130d9b4ad2e31 |  practiquescloud-pt16-private-1 |  practiquescloud-pt16-private-1 |  10.0.2.31  |  None           |  subnet-0a3cc047bdba4df90  |
+|  us-east-1a|  i-01712b9620aebb09b |  practiquescloud-pt16-bastion   |  practiquescloud-pt16-bastion   |  10.0.1.125 |  13.219.62.135  |  subnet-0068d3715414ba75e  |
++------------+----------------------+---------------------------------+---------------------------------+-------------+-----------------+----------------------------+
+
+$ aws ec2 describe-subnets --filters Name=tag:Module,Values=pt-1-6
+---------------------------------------------------------------------------------------
+|                                   DescribeSubnets                                   |
++------------+--------------+--------------+------------------------------------------+
+|     AZ     |    CIDR      | MapPublicIP  |                  Name                    |
++------------+--------------+--------------+------------------------------------------+
+|  us-east-1a|  10.0.2.0/24 |  False       |  practiquescloud-pt16-private-subnet-1   |
+|  us-east-1b|  10.0.3.0/24 |  False       |  practiquescloud-pt16-private-subnet-2   |
+|  us-east-1a|  10.0.1.0/24 |  True        |  practiquescloud-pt16-public-subnet      |
++------------+--------------+--------------+------------------------------------------+
+
+$ aws ec2 describe-route-tables --filters Name=tag:Name,Values=practiquescloud-pt16-private-rt
+---------------------------------------------------
+|               DescribeRouteTables               |
++--------------+--------+-------------------------+
+|     Dest     |  IGW   |           NAT           |
++--------------+--------+-------------------------+
+|  10.0.0.0/16 |  local |  None                   |
+|  0.0.0.0/0   |  None  |  nat-0d986dd5d8ea43b04  |
++--------------+--------+-------------------------+
+
+$ aws s3 ls s3://practiquescloud-pt16-356327733785-64a77ee2/public-keys/
+2026-12-12 11:58:47  725 Bytes bastion.pub
+2026-12-12 11:58:47  725 Bytes private-1.pub
+2026-12-12 11:58:47  725 Bytes private-2.pub
+
+$ aws s3api get-public-access-block --bucket practiquescloud-pt16-356327733785-64a77ee2
+{
+    "PublicAccessBlockConfiguration": {
+        "BlockPublicAcls": true,
+        "IgnorePublicAcls": true,
+        "BlockPublicPolicy": true,
+        "RestrictPublicBuckets": true
+    }
+}

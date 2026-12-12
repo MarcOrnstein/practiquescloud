@@ -4,6 +4,19 @@ Pràctiques del mòdul de **Cloud Computing (ASIX2)** — Marc Hernandez Domingu
 
 ## Exercicis
 
+### Pràctica 1.6 (Pt1.6) — VPC segura, Bastion Host, N instàncies privades i ProxyJump
+
+Desplegament amb **Terraform** d'una VPC (`10.0.0.0/16`) a `us-east-1` amb
+**1 subxarxa pública** i **N subxarxes privades** generades dinàmicament amb
+`cidrsubnet()` i repartides entre Zones de Disponibilitat. Inclou **NAT Gateway**,
+**Bastion Host amb IP Elàstica**, **N instàncies privades escalables**, **1 + N
+claus SSH** generades amb `tls_private_key`, accés transparent amb **ProxyJump**
+i **bucket S3 privat** amb les claus públiques.
+
+- 📄 [Documentació de la Pràctica 1.6](exercicis/pt-1-6/README.md)
+- 💻 [Codi Terraform](exercicis/pt-1-6/main.tf)
+- 🖼️ [Diagrama i evidències](exercicis/pt-1-6/assets/)
+
 ### Pràctica 1.5 (Pt1.5) — VPC amb subxarxes públiques i privades, EC2 i S3
 
 Desplegament amb **Terraform** d'una VPC (`10.0.0.0/16`) amb **2 subxarxes
