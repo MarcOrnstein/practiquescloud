@@ -11,6 +11,10 @@ de les instàncies **no s'emmagatzemen mai al bastió**.
 
 ![Arquitectura de la pràctica pt-1-6](assets/arquitectura.svg)
 
+> El diagrama mostra **3 subxarxes privades** com a exemple de l'escalabilitat
+> (`private_instance_count = 3`, provat a la verificació). El valor per defecte
+> de la pràctica és **2**, i el nombre es pot canviar amb la variable.
+
 ---
 
 ## 🏛️ Arquitectura
